@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+/* COLORS */
+.main-color {
+    color: #f97316;
+}
+
+.main-bg {
+    background-color: #f97316;
+}
+
+.main-border {
+    border-color: #f97316;
+}
+
+/* FONTS */
+@font-face {
+    font-family: 'poppins';
+    src: url('fonts/Poppins-Bold.ttf');
+    font-weight: 700;
+}
+
+@font-face {
+    font-family: 'poppins';
+    src: url('fonts/Poppins-SemiBold.ttf');
+    font-weight: 600;
+}
+
+@font-face {
+    font-family: 'poppins';
+    src: url('fonts/Poppins-Medium.ttf');
+    font-weight: 500;
+}
+
+@font-face {
+    font-family: 'poppins';
+    src: url('fonts/Poppins-Regular.ttf');
+    font-weight: 400;
+}
+
+.pop-700 {
+    font-family: 'poppins';
+    font-weight: 700;
+}
+
+.pop-600 {
+    font-family: 'poppins';
+    font-weight: 600;
+}
+
+.pop-500 {
+    font-family: 'poppins';
+    font-weight: 500;
+}
+
+.pop-400 {
+    font-family: 'poppins';
+    font-weight: 400;
+}
+
+body {
+    font-family: 'poppins', sans-serif;
+}
+
+* {
+    -webkit-tap-highlight-color: transparent;
+}
+
+.dashboard-scroll::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+}
+
+.dashboard-scroll::-webkit-scrollbar-thumb {
+    background: #fed7aa;
+    border-radius: 999px;
+}
+
+.dashboard-scroll::-webkit-scrollbar-track {
+    background: transparent;
+}

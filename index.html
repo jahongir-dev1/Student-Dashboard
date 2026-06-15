@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>O'quvchi - Dashboard</title>
+
+    <!-- TAILWINDCSS -->
+    <link rel="stylesheet" href="src/output.css">
+
+    <!-- FONT AWESOME -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body class="bg-slate-50 text-slate-900">
+
+    <div class="min-h-screen">
+
+        <!-- MOBILE OVERLAY -->
+        <div id="sidebarOverlay" class="fixed inset-0 bg-black/40 z-40 hidden lg:hidden"></div>
+
+        <!-- SIDEBAR -->
+        <aside
+            id="sidebar"
+            class="fixed top-0 left-0 z-50 h-screen w-[290px] bg-white border-r border-slate-200 -translate-x-full lg:translate-x-0 transition-transform duration-300 flex flex-col overflow-hidden"
+        >
+
+            <!-- LOGO -->
+            <div class="h-20 px-5 flex items-center justify-between border-b border-slate-100 shrink-0">
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 rounded-2xl bg-[#f97316] text-white flex items-center justify-center shadow-lg shadow-orange-200">
+                        <i class="fa-solid fa-car-side text-xl"></i>
+                    </div>
+
+                    <div>
+                        <h1 class="text-lg font-bold text-slate-950">ZAFFA AVTO</h1>
+                        <p class="text-xs font-medium text-slate-500">O'quvchi paneli</p>
+                    </div>
+                </div>
+
+                <button id="closeSidebar" class="lg:hidden w-10 h-10 rounded-xl bg-slate-100 text-slate-600">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- USER -->
+            <div class="p-4 shrink-0">
+                <div class="rounded-3xl bg-orange-50 border border-orange-100 p-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 rounded-2xl bg-[#f97316] text-white flex items-center justify-center font-bold">
+                            A
+                        </div>
+
+                        <div class="min-w-0">
+                            <h2 class="font-bold text-slate-950 truncate">Abduraximov Abdulaziz</h2>
+                            <p class="text-xs text-slate-500">ID: ST-1042</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SIDEBAR SCROLL AREA -->
+            <div class="flex-1 overflow-y-auto px-4 pb-4">
+
+                <!-- MENU -->
+                <nav class="space-y-2">
+                    <a href="index.html" class="flex items-center gap-3 px-4 py-3 rounded-2xl bg-[#f97316] text-white font-semibold shadow-lg shadow-orange-100">
+                        <i class="fa-solid fa-house w-5"></i>
+                        <span>Bosh sahifa</span>
+                    </a>
+
+                    <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-2xl text-slate-600 hover:bg-orange-50 hover:text-[#f97316] transition font-medium">
+                        <i class="fa-solid fa-calendar-days w-5"></i>
+                        <span>Dars jadvali</span>
+                    </a>
+
+                    <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-2xl text-slate-600 hover:bg-orange-50 hover:text-[#f97316] transition font-medium">
+                        <i class="fa-solid fa-car w-5"></i>
+                        <span>Amaliy mashg'ulot</span>
+                    </a>
+
+                    <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-2xl text-slate-600 hover:bg-orange-50 hover:text-[#f97316] transition font-medium">
+                        <i class="fa-solid fa-credit-card w-5"></i>
+                        <span>To'lovlar</span>
+                    </a>
+
+                    <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-2xl text-slate-600 hover:bg-orange-50 hover:text-[#f97316] transition font-medium">
+                        <i class="fa-solid fa-file-lines w-5"></i>
+                        <span>Test natijalari</span>
+                    </a>
+
+                    <a href="profil.html" class="flex items-center gap-3 px-4 py-3 rounded-2xl text-slate-600 hover:bg-orange-50 hover:text-[#f97316] transition font-medium">
+                        <i class="fa-solid fa-user w-5"></i>
+                        <span>Profil</span>
+                    </a>
+                </nav>
+
+                <!-- HELP CARD -->
+                <div class="mt-5 rounded-3xl bg-slate-950 p-4 text-white">
+                    <div class="flex items-start gap-3">
+                        <div class="w-11 h-11 rounded-2xl bg-[#f97316] flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-headset"></i>
+                        </div>
+
+                        <div>
+                            <h3 class="font-bold">Yordam kerakmi?</h3>
+                            <p class="text-xs text-slate-300 mt-1 leading-relaxed">
+                                Savollaringiz bo'lsa administrator bilan bog'laning.
+                            </p>
+                        </div>
+                    </div>
+
+                    <button class="mt-4 w-full h-11 rounded-2xl bg-white text-slate-950 text-sm font-bold">
+                        Bog'lanish
+                    </button>
+                </div>
+            </div>
+
+            <!-- LOGOUT BUTTON -->
+            <div class="shrink-0 p-4 border-t border-slate-100 bg-white">
+                <a href="login.html"
+                class="w-full h-12 rounded-2xl bg-red-50 text-red-600 hover:bg-red-600 hover:text-white transition flex items-center justify-center gap-2 text-sm font-bold">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <span>Chiqish</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- MAIN -->
+        <main class="lg:ml-[290px] min-h-screen">
+
+            <!-- TOPBAR -->
+            <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-xl border-b border-slate-100">
+                <div class="h-20 px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
+
+                    <div class="flex items-center gap-3 min-w-0">
+                        <button id="openSidebar"
+                                class="lg:hidden w-11 h-11 rounded-2xl bg-slate-100 text-slate-700">
+                            <i class="fa-solid fa-bars"></i>
+                        </button>
+
+                        <div class="min-w-0">
+                            <p class="text-xs sm:text-sm text-slate-500 font-medium">Xush kelibsiz 👋</p>
+                            <h1 class="text-lg sm:text-2xl font-bold text-slate-950 truncate">
+                                Abduraximov Abdulaziz
+                            </h1>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-2 sm:gap-3">
+
+                        <div class="hidden sm:block text-right">
+                            <h3 class="text-sm font-bold text-slate-900">B toifa</h3>
+                            <p class="text-xs text-slate-500">10.1-guruh</p>
+                        </div>
+
+                        <div class="w-11 h-11 rounded-2xl bg-[#f97316] text-white flex items-center justify-center font-bold shadow-lg shadow-orange-200">
+                            A
+                        </div>
+                    </div>
+
+                </div>
+            </header>
+
+            <!-- CONTENT -->
+            <section class="p-4 sm:p-6 lg:p-8 pb-28 lg:pb-8 space-y-6">
+
+                <!-- HERO -->
+                <div class="relative overflow-hidden rounded-[30px] bg-white border border-slate-100 shadow-sm">
+                    <div class="absolute -right-16 -top-16 w-56 h-56 rounded-full bg-orange-100"></div>
+                    <div class="absolute right-10 bottom-0 w-36 h-36 rounded-full bg-orange-50"></div>
+
+                    <div class="relative p-5 sm:p-7 lg:p-8">
+                        <div class="grid grid-cols-1 xl:grid-cols-3 gap-6 items-center">
+
+                            <div class="xl:col-span-2">
+                                <div class="flex flex-wrap gap-2 mb-4">
+                                    <span class="px-3 py-1 rounded-full bg-orange-50 text-[#f97316] text-xs font-bold">
+                                        Faol o'quvchi
+                                    </span>
+
+                                    <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-600 text-xs font-bold">
+                                        O'qish davom etmoqda
+                                    </span>
+                                </div>
+
+                                <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-slate-950 leading-tight">
+                                    Sizning avto maktabdagi o'qish holatingiz
+                                </h2>
+
+                                <p class="mt-3 text-sm sm:text-base text-slate-500 leading-relaxed max-w-2xl">
+                                    Bu sahifada qarzdorlik, to'lovlar, dars jadvali, amaliy mashg'ulotlar,
+                                    instruktor, avtomobil va umumiy o'qish jarayoni ko'rsatiladi.
+                                </p>
+
+                                <div class="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                    <div class="rounded-2xl bg-slate-50 border border-slate-100 p-4">
+                                        <p class="text-xs text-slate-500 font-medium">Guruh</p>
+                                        <h3 class="mt-1 text-sm font-bold text-slate-950">B-10.1</h3>
+                                    </div>
+
+                                    <div class="rounded-2xl bg-slate-50 border border-slate-100 p-4">
+                                        <p class="text-xs text-slate-500 font-medium">O'qish tugashi</p>
+                                        <h3 class="mt-1 text-sm font-bold text-slate-950">27.08.2026</h3>
+                                    </div>
+
+                                    <div class="rounded-2xl bg-slate-50 border border-slate-100 p-4">
+                                        <p class="text-xs text-slate-500 font-medium">Keyingi dars</p>
+                                        <h3 class="mt-1 text-sm font-bold text-[#f97316]">Bugun 14:00</h3>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- DEBT CARD -->
+                            <div class="rounded-[28px] bg-white border border-orange-100 p-5 sm:p-6 text-slate-950 shadow-sm">
+                                <div class="flex items-start justify-between">
+                                    <div>
+                                        <p class="text-sm text-slate-500 font-medium">Hozirgi qarzdorlik</p>
+                                        <h2 class="mt-2 text-3xl sm:text-4xl font-bold text-red-600">450 000</h2>
+                                        <p class="text-sm text-slate-500 mt-1">so'm</p>
+                                    </div>
+
+                                    <div class="w-12 h-12 rounded-2xl bg-[#f97316] text-white flex items-center justify-center shadow-lg shadow-orange-200">
+                                        <i class="fa-solid fa-wallet text-xl"></i>
+                                    </div>
+                                </div>
+
+                                <div class="mt-6 space-y-3">
+                                    <div class="flex items-center justify-between text-sm">
+                                        <span class="text-slate-500">Kurs narxi</span>
+                                        <span class="font-bold text-slate-950">2 500 000 so'm</span>
+                                    </div>
+
+                                    <div class="flex items-center justify-between text-sm">
+                                        <span class="text-slate-500">To'langan</span>
+                                        <span class="font-bold text-emerald-600">2 050 000 so'm</span>
+                                    </div>
+
+                                    <div class="h-2 rounded-full bg-slate-100 overflow-hidden">
+                                        <div class="h-full w-[82%] rounded-full bg-[#f97316]"></div>
+                                    </div>
+
+                                    <p class="text-xs text-slate-500">
+                                        Keyingi to'lov sanasi:
+                                        <span class="text-slate-950 font-bold">25.06.2026</span>
+                                    </p>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STATS -->
+                <div class="grid grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4">
+
+                    <div class="rounded-[24px] bg-white border border-slate-100 p-4 sm:p-5 shadow-sm">
+                        <div class="w-11 h-11 rounded-2xl bg-orange-50 text-[#f97316] flex items-center justify-center mb-4">
+                            <i class="fa-solid fa-chart-simple"></i>
+                        </div>
+                        <p class="text-xs text-slate-500 font-medium">Kurs progressi</p>
+                        <h3 class="mt-1 text-2xl font-bold text-slate-950">64%</h3>
+                    </div>
+
+                    <div class="rounded-[24px] bg-white border border-slate-100 p-4 sm:p-5 shadow-sm">
+                        <div class="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-4">
+                            <i class="fa-solid fa-check"></i>
+                        </div>
+                        <p class="text-xs text-slate-500 font-medium">Davomat</p>
+                        <h3 class="mt-1 text-2xl font-bold text-slate-950">92%</h3>
+                    </div>
+
+                    <div class="rounded-[24px] bg-white border border-slate-100 p-4 sm:p-5 shadow-sm">
+                        <div class="w-11 h-11 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center mb-4">
+                            <i class="fa-solid fa-car-side"></i>
+                        </div>
+                        <p class="text-xs text-slate-500 font-medium">Amaliyot</p>
+                        <h3 class="mt-1 text-2xl font-bold text-slate-950">28/69 soat</h3>
+                    </div>
+
+                    <div class="rounded-[24px] bg-white border border-slate-100 p-4 sm:p-5 shadow-sm">
+                        <div class="w-11 h-11 rounded-2xl bg-red-50 text-red-600 flex items-center justify-center mb-4">
+                            <i class="fa-solid fa-triangle-exclamation"></i>
+                        </div>
+                        <p class="text-xs text-slate-500 font-medium">Qarzdorlik</p>
+                        <h3 class="mt-1 text-2xl font-bold text-red-600">450k</h3>
+                    </div>
+
+                </div>
+
+                <!-- GRID -->
+                <div class="grid grid-cols-1 xl:grid-cols-3 gap-6">
+
+                    <!-- LEFT -->
+                    <div class="xl:col-span-2 space-y-6">
+
+                        <!-- NEAR LESSONS -->
+                        <div class="rounded-[28px] bg-white border border-slate-100 shadow-sm overflow-hidden">
+                            <div class="p-5 sm:p-6 border-b border-slate-100 flex items-center justify-between">
+                                <div>
+                                    <h2 class="text-lg font-bold text-slate-950">Yaqin darslar</h2>
+                                    <p class="text-sm text-slate-500 mt-1">Sizning keyingi darslaringiz</p>
+                                </div>
+
+                                <button class="hidden sm:flex h-11 px-4 rounded-2xl bg-orange-50 text-[#f97316] items-center gap-2 text-sm font-bold">
+                                    <i class="fa-solid fa-calendar"></i>
+                                    Barchasi
+                                </button>
+                            </div>
+
+                            <div class="p-4 sm:p-5 space-y-3">
+
+                                <div class="flex flex-col sm:flex-row sm:items-center gap-4 p-4 rounded-2xl bg-orange-50 border border-orange-100">
+                                    <div class="w-full sm:w-20 h-16 rounded-2xl bg-white flex sm:flex-col items-center justify-center gap-2 sm:gap-0 text-[#f97316] font-bold">
+                                        <span class="text-lg">15</span>
+                                        <span class="text-xs">Iyun</span>
+                                    </div>
+
+                                    <div class="flex-1">
+                                        <div class="flex flex-wrap items-center gap-2 mb-1">
+                                            <span class="px-2.5 py-1 rounded-full bg-[#f97316] text-white text-[11px] font-bold">
+                                                Bugun
+                                            </span>
+                                            <span class="px-2.5 py-1 rounded-full bg-white text-slate-600 text-[11px] font-bold">
+                                                Nazariya
+                                            </span>
+                                        </div>
+
+                                        <h3 class="font-bold text-slate-950">Yo'l belgilari mavzusi</h3>
+                                        <p class="text-sm text-slate-500 mt-1">
+                                            <i class="fa-regular fa-clock mr-1"></i>
+                                            14:00 - 15:30
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div class="flex flex-col sm:flex-row sm:items-center gap-4 p-4 rounded-2xl bg-blue-50 border border-blue-100">
+                                    <div class="w-full sm:w-20 h-16 rounded-2xl bg-white flex sm:flex-col items-center justify-center gap-2 sm:gap-0 text-blue-600 font-bold">
+                                        <span class="text-lg">16</span>
+                                        <span class="text-xs">Iyun</span>
+                                    </div>
+
+                                    <div class="flex-1">
+                                        <div class="flex flex-wrap items-center gap-2 mb-1">
+                                            <span class="px-2.5 py-1 rounded-full bg-blue-600 text-white text-[11px] font-bold">
+                                                Haydovchilik
+                                            </span>
+                                        </div>
+
+                                        <h3 class="font-bold text-slate-950">Maydonchada amaliy mashq</h3>
+                                        <p class="text-sm text-slate-500 mt-1">
+                                            <i class="fa-regular fa-clock mr-1"></i>
+                                            09:00 - 11:00
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div class="flex flex-col sm:flex-row sm:items-center gap-4 p-4 rounded-2xl bg-slate-50 border border-slate-100">
+                                    <div class="w-full sm:w-20 h-16 rounded-2xl bg-white flex sm:flex-col items-center justify-center gap-2 sm:gap-0 text-slate-700 font-bold">
+                                        <span class="text-lg">18</span>
+                                        <span class="text-xs">Iyun</span>
+                                    </div>
+
+                                    <div class="flex-1">
+                                        <div class="flex flex-wrap items-center gap-2 mb-1">
+                                            <span class="px-2.5 py-1 rounded-full bg-orange-50 text-[#f97316] text-[11px] font-bold">
+                                                Nazariya
+                                            </span>
+                                        </div>
+
+                                        <h3 class="font-bold text-slate-950">Chorrahalardan o'tish qoidalari</h3>
+                                        <p class="text-sm text-slate-500 mt-1">
+                                            <i class="fa-regular fa-clock mr-1"></i>
+                                            14:00 - 15:30
+                                        </p>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- RIGHT -->
+                    <div class="space-y-6">
+
+                        <!-- INSTRUCTOR -->
+                        <div class="rounded-[28px] h-full bg-white border border-slate-100 shadow-sm p-5 sm:p-6">
+                            <h2 class="text-lg font-bold text-slate-950 mb-5">Instruktor</h2>
+
+                            <div class="flex items-center gap-4">
+                                <div class="w-16 h-16 rounded-3xl bg-orange-50 text-[#f97316] flex items-center justify-center text-2xl">
+                                    <i class="fa-solid fa-user-tie"></i>
+                                </div>
+
+                                <div>
+                                    <h3 class="font-bold text-slate-950">Oripov Mardon</h3>
+                                    <p class="text-sm text-slate-500">Amaliyot instruktori</p>
+                                </div>
+                            </div>
+
+                            <div class="mt-5 space-y-3">
+                                <div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-slate-50">
+                                    <span class="text-sm text-slate-500">Telefon</span>
+                                    <span class="text-sm font-bold text-slate-950 text-right">+998 99 800 38 78</span>
+                                </div>
+
+                                <div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-slate-50">
+                                    <span class="text-sm text-slate-500">Avtomobil</span>
+                                    <span class="text-sm font-bold text-slate-950 text-right">Chevrolet Onix</span>
+                                </div>
+
+                                <div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-slate-50">
+                                    <span class="text-sm text-slate-500">Raqam</span>
+                                    <span class="text-sm font-bold text-slate-950 text-right">10R087EB</span>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- PAYMENTS -->
+                <section class="rounded-[28px] bg-white border border-slate-100 shadow-sm overflow-hidden">
+                    <div class="p-5 sm:p-6 border-b border-slate-100">
+                        <h2 class="text-lg font-bold text-slate-950">To'lovlar tarixi</h2>
+                        <p class="text-sm text-slate-500 mt-1">Oxirgi to'lov ma'lumotlari</p>
+                    </div>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full min-w-[650px]">
+                            <thead>
+                            <tr class="bg-slate-50 text-left text-xs text-slate-500">
+                                <th class="px-5 py-4 font-bold">To'lov turi</th>
+                                <th class="px-5 py-4 font-bold">Sana</th>
+                                <th class="px-5 py-4 font-bold">Summa</th>
+                                <th class="px-5 py-4 font-bold">Holat</th>
+                            </tr>
+                            </thead>
+
+                            <tbody class="divide-y divide-slate-100">
+                            <tr>
+                                <td class="px-5 py-4 font-semibold text-slate-900">Kurs uchun to'lov</td>
+                                <td class="px-5 py-4 text-sm text-slate-500">10.06.2026</td>
+                                <td class="px-5 py-4 font-bold text-slate-950">700 000 so'm</td>
+                                <td class="px-5 py-4">
+                                    <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-600 text-xs font-bold">
+                                        To'langan
+                                    </span>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td class="px-5 py-4 font-semibold text-slate-900">Qolgan to'lov</td>
+                                <td class="px-5 py-4 text-sm text-slate-500">25.06.2026</td>
+                                <td class="px-5 py-4 font-bold text-red-600">450 000 so'm</td>
+                                <td class="px-5 py-4">
+                                    <span class="px-3 py-1 rounded-full bg-red-50 text-red-600 text-xs font-bold">
+                                        Kutilmoqda
+                                    </span>
+                                </td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </section>
+        </main>
+
+        <!-- MOBILE BOTTOM NAV -->
+        <nav class="fixed bottom-0 left-0 right-0 z-40 bg-white border-t border-slate-200 lg:hidden">
+            <div class="grid grid-cols-5 h-16">
+                <a href="index.html" class="flex flex-col items-center justify-center gap-1 text-[#f97316]">
+                    <i class="fa-solid fa-house text-lg"></i>
+                    <span class="text-[10px] font-bold">Asosiy</span>
+                </a>
+
+                <a href="#" class="flex flex-col items-center justify-center gap-1 text-slate-500">
+                    <i class="fa-solid fa-calendar-days text-lg"></i>
+                    <span class="text-[10px] font-bold">Jadval</span>
+                </a>
+
+                <a href="#" class="flex flex-col items-center justify-center gap-1 text-slate-500">
+                    <i class="fa-solid fa-car text-lg"></i>
+                    <span class="text-[10px] font-bold">Amaliyot</span>
+                </a>
+
+                <a href="#" class="flex flex-col items-center justify-center gap-1 text-slate-500">
+                    <i class="fa-solid fa-wallet text-lg"></i>
+                    <span class="text-[10px] font-bold">To'lov</span>
+                </a>
+
+                <a href="profil.html" class="flex flex-col items-center justify-center gap-1 text-slate-500">
+                    <i class="fa-solid fa-user text-lg"></i>
+                    <span class="text-[10px] font-bold">Profil</span>
+                </a>
+            </div>
+        </nav>
+
+    </div>
+
+    <!-- MAIN JS -->
+    <script>
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('sidebarOverlay');
+        const openSidebar = document.getElementById('openSidebar');
+        const closeSidebar = document.getElementById('closeSidebar');
+
+        function openMenu() {
+            sidebar.classList.remove('-translate-x-full');
+            overlay.classList.remove('hidden');
+            document.body.classList.add('overflow-hidden');
+        }
+
+        function closeMenu() {
+            sidebar.classList.add('-translate-x-full');
+            overlay.classList.add('hidden');
+            document.body.classList.remove('overflow-hidden');
+        }
+
+        openSidebar.addEventListener('click', openMenu);
+        closeSidebar.addEventListener('click', closeMenu);
+        overlay.addEventListener('click', closeMenu);
+    </script>
+
+<script src="src/js/main.js"></script>
+</body>
+
+</html>
